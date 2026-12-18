@@ -32,7 +32,8 @@ describe('OldMiningColony', function() {
     expect(player.getProduction(Resources.TITANIUM)).eq(1);
 
     const selectColony = game.deferredActions.pop()!.execute() as SelectColony;
-    selectColony.cb((<any>ColonyName)[selectColony.coloniesModel[0].name.toUpperCase()]);
+    // Iapetus's build bonus is TR, so no other prompt gets queued ahead of the discard.
+    selectColony.cb(ColonyName.IAPETUS);
     expect(game.colonies.some((colony) => colony.colonies.includes(player.id))).is.true;
 
     const discardCard = game.deferredActions.pop()!.execute() as SelectCard<IProjectCard>;

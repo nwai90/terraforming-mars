@@ -26,7 +26,7 @@ export class Microalgae extends PreludeCard implements IProjectCard {
   }
 
   public play(player: Player) {
-    player.game.defer(new PlaceOceanTile(player, 'Select space for first ocean'));
+    player.game.defer(new PlaceOceanTile(player, 'Select space for ocean tile'));
     player.addProduction(Resources.PLANTS);
     player.addResource(Resources.PLANTS, 2);
     return undefined;

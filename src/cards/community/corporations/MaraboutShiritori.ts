@@ -14,7 +14,6 @@ export class MaraboutShiritori extends Card implements CorporationCard {
       cardType: CardType.CORPORATION,
       name: CardName.MARABOUT_SHIRITORI,
       startingMegaCredits: 35,
-      initialActionText: 'Draw a card with a tag of your choice',
 
       metadata: {
         cardNumber: 'R56',

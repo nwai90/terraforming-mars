@@ -3,7 +3,7 @@ import {PreludeCard} from '../../prelude/PreludeCard';
 import {IProjectCard} from '../../IProjectCard';
 import {CardName} from '../../../CardName';
 import {BuildColony} from '../../../deferredActions/BuildColony';
-import {Resources} from '../../../Resources';
+import {SelectHowToPayDeferred} from '../../../deferredActions/SelectHowToPayDeferred';
 import {DeferredAction} from '../../../deferredActions/DeferredAction';
 import {ColonyName} from '../../../colonies/ColonyName';
 import {CardRenderer} from '../../render/CardRenderer';
@@ -22,6 +22,10 @@ export class VitalColony extends PreludeCard implements IProjectCard {
           description: 'Place a colony. Gain its placement bonus a second time. Pay 5 M€.',
         },
       });
+    }
+
+    public canPlay(player: Player) {
+      return player.canAfford(5);
     }
 
     public play(player: Player) {
@@ -45,7 +49,7 @@ export class VitalColony extends PreludeCard implements IProjectCard {
         return undefined;
       }));
 
-      player.deductResource(Resources.MEGACREDITS, 5);
+      game.defer(new SelectHowToPayDeferred(player, 5));
       return undefined;
     }
 }

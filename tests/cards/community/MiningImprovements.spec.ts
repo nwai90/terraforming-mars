@@ -17,4 +17,14 @@ describe('MiningImprovements', function() {
     expect(player.getProduction(Resources.TITANIUM)).eq(1);
     expect(player.megaCredits).eq(18);
   });
+
+  it('Cannot play without 2 M€', function() {
+    const card = new MiningImprovements();
+    const player = TestPlayers.BLUE.newPlayer();
+    Game.newInstance('foobar', [player], player);
+    player.megaCredits = 1;
+    expect(card.canPlay(player)).is.false;
+    player.megaCredits = 2;
+    expect(card.canPlay(player)).is.true;
+  });
 });
