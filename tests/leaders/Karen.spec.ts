@@ -2,6 +2,7 @@ import {expect} from "chai";
 import {CardType} from "../../src/cards/CardType";
 import {IProjectCard} from "../../src/cards/IProjectCard";
 import {Karen} from "../../src/cards/leaders/Karen";
+import {Donation} from "../../src/cards/prelude/Donation";
 import {GalileanMining} from "../../src/cards/prelude/GalileanMining";
 import {Game} from "../../src/Game";
 import {SelectCard} from "../../src/inputs/SelectCard";
@@ -28,6 +29,8 @@ describe('Karen', function() {
   });
 
   it('Takes action', function() {
+    // A random prelude may be unplayable on an empty board, so use one that always plays.
+    game.dealer.preludeDeck.push(new Donation());
     const selectCard = card.action(player) as SelectCard<IProjectCard>;
     expect(selectCard.cards).has.length(1);
     
@@ -42,6 +45,7 @@ describe('Karen', function() {
 
     expect(game.generation).to.eq(4);
 
+    game.dealer.preludeDeck.push(new Donation());
     const selectCard = card.action(player) as SelectCard<IProjectCard>;
     expect(selectCard.cards).has.length(4);
     
