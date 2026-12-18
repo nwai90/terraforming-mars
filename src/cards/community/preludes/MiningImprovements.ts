@@ -26,6 +26,10 @@ export class MiningImprovements extends PreludeCard implements IProjectCard {
     });
   }
 
+  public canPlay(player: Player) {
+    return player.canAfford(2);
+  }
+
   public play(player: Player) {
     player.addProduction(Resources.STEEL);
     player.addProduction(Resources.TITANIUM);
